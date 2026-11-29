@@ -5,7 +5,7 @@ This directory contains Python-based engines and batch processing scripts for th
 ## Setup
 
 1.  **Install Dependencies**:
-    Ensure you have the required packages installed, including the `edream_sdk`.
+    Ensure you have the required packages installed, including the infinidream Python API (`infinidream` package from [python-api](https://github.com/e-dream-ai/python-api)).
 
     ```bash
     cd engines
@@ -43,7 +43,7 @@ re-running the same prompt at a different value is not skipped as already-done.
 
 ## Batch Processing Scripts
 
-These scripts are located in `engines/scripts/` and use the `edream_sdk` to interact with the API directly.
+These scripts are located in `engines/scripts/` and use the `infinidream` package to interact with the API directly.
 
 ### 1. Wan Image-to-Video Batch (`run_wan_i2v_batch.py`)
 

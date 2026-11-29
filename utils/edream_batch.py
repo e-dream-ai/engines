@@ -12,11 +12,11 @@ from typing import Any, Callable, Protocol
 from dotenv import load_dotenv
 
 try:
-    from edream_sdk.client import create_edream_client
-    from edream_sdk.types.playlist_types import PlaylistItemType
-    from edream_sdk.utils.env import require_env
+    from infinidream.client import create_client
+    from infinidream.types.playlist_types import PlaylistItemType
+    from infinidream.utils.env import require_env
 except ImportError:
-    print("Error: edream_sdk not installed. Run: pip install -r requirements.txt", file=sys.stderr)
+    print("Error: infinidream (python-api) not installed. Run: pip install -r requirements.txt", file=sys.stderr)
     sys.exit(1)
 
 ENGINES_DIR = Path(__file__).resolve().parent.parent
@@ -116,7 +116,7 @@ def bootstrap(config_file: str) -> tuple[EdreamClient, dict[str, Any]]:
         print(f"Error: {config_file} not found at {config_path}", file=sys.stderr)
         sys.exit(1)
 
-    client = create_edream_client(backend_url, api_key)
+    client = create_client(backend_url, api_key)
     print(f"Connected to {backend_url}")
 
     with open(config_path) as f:

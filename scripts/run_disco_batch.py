@@ -8,10 +8,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 try:
-    from edream_sdk.client import create_edream_client
-    from edream_sdk.types.playlist_types import CreatePlaylistRequest, PlaylistItemType
+    from infinidream.client import create_client
+    from infinidream.types.playlist_types import CreatePlaylistRequest, PlaylistItemType
 except ImportError:
-    print("Error: edream_sdk not installed", file=sys.stderr)
+    print("Error: infinidream (python-api) not installed", file=sys.stderr)
     print("Install it with: pip install -r requirements.txt", file=sys.stderr)
     sys.exit(1)
 
@@ -58,7 +58,7 @@ def main():
     backend_url = require_env("BACKEND_URL")
     api_key = require_env("API_KEY")
 
-    client = create_edream_client(backend_url, api_key)
+    client = create_client(backend_url, api_key)
 
     config = load_config(engines_dir, config_name)
 
