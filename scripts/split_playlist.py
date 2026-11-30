@@ -57,8 +57,7 @@ sys.path.append(str(Path(__file__).resolve().parent))
 from dotenv import dotenv_values
 
 from edream_batch import ENGINES_DIR
-from edream_sdk.client import create_edream_client
-from edream_sdk.types.playlist_types import PlaylistItemType
+from infinidream.client import create_client
 
 from run_style_preset_playlist import fetch_items
 
@@ -70,7 +69,7 @@ def connect(env: str) -> Any:
     if not env_file.exists():
         sys.exit(f"Error: {env_file} not found")
     values = dotenv_values(env_file)
-    return create_edream_client(backend_url=values["BACKEND_URL"], api_key=values["API_KEY"])
+    return create_client(backend_url=values["BACKEND_URL"], api_key=values["API_KEY"])
 
 
 def run(cmd: list[str], **kwargs: Any) -> str:
