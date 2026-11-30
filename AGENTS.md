@@ -25,6 +25,7 @@ scripts/
   run_krea_2_turbo_style_batch.py # Style-guided image generation (Krea 2 Turbo, fal)
   run_kling_i2v_batch.py       # Image-to-video (Kling 3.0 / 2.5 Turbo, fal)
   run_style_preset_playlist.py # One dream per style from a styles file -> preset playlist
+  split_playlist.py            # Cut a playlist's videos into short pieces joined by keyframes (needs ffmpeg)
   images/                      # Sample image assets
 configs/
   job.json                     # Wan I2V config template
@@ -53,6 +54,7 @@ python3 scripts/run_krea_2_turbo_batch.py     # Krea 2 Turbo text-to-image (fal)
 python3 scripts/run_krea_2_turbo_style_batch.py # Krea 2 Turbo style-guided images (fal)
 python3 scripts/run_kling_i2v_batch.py       # Kling image-to-video (fal)
 python3 scripts/run_style_preset_playlist.py --env stage --dry-run  # Style preset playlist (see docstring)
+python3 scripts/split_playlist.py --env alpha --source UUID --dry-run  # Split into keyframe-linked pieces (see docstring)
 ```
 
 ## Key Patterns

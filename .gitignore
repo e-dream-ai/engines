@@ -9,3 +9,6 @@ generated-images/
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+# split_playlist.py downloads and pieces
+work/
