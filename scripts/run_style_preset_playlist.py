@@ -53,7 +53,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1] / "utils"))
 from dotenv import load_dotenv
 
 from edream_batch import ENGINES_DIR, bootstrap, poll_until_complete
-from edream_sdk.types.playlist_types import PlaylistItemType
+from infinidream.types.playlist_types import PlaylistItemType
 
 CONFIG_FILE = "style-preset-playlist-config.json"
 _DUP_SUFFIX = re.compile(r"\s*\(\d+\)$")

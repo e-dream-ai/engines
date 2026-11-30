@@ -1,3 +1,3 @@
--e git+https://github.com/e-dream-ai/python-api.git@main#egg=edream_sdk
+-e git+https://github.com/e-dream-ai/python-api.git@main#egg=infinidream
 requests>=2.31.0
 python-dotenv>=1.0.0

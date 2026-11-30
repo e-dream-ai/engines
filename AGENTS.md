@@ -7,7 +7,7 @@ Python batch processing scripts for AI generative models. Orchestrates GPU workl
 ## Stack
 
 - **Language:** Python 3
-- **Dependencies:** edream_sdk, requests, python-dotenv
+- **Dependencies:** infinidream (python-api), requests, python-dotenv
 - **Configuration:** JSON files
 
 ## Project Structure
@@ -37,7 +37,7 @@ configs/
   style-preset-playlist-config.json # Style presets: subject, seed, styles source
   kling-i2v-config.json        # Kling i2v config
   ltx-i2v-config.json          # LTX i2v config
-src/edream-sdk/                # SDK submodule
+src/infinidream/               # pip's editable clone of python-api (gitignored)
 ```
 
 ## Commands
@@ -60,7 +60,7 @@ python3 scripts/run_style_preset_playlist.py --env stage --dry-run  # Style pres
 - JSON-driven configuration in `configs/`
 - Supports playlist creation and management
 - Tracking/deduplication using markers (e.g., "uprez" marker for processed videos)
-- Uses edream_sdk for backend API interactions
+- Uses the infinidream package (`from infinidream.client import create_client`) for backend API interactions
 - Environment variables for API credentials
 - Guidance/CFG is per-model: `cfg_scale` 0-1 for kling, `guidance` 1-5 for ltx. Wan has
   no guidance param — its API silently ignores it (verified byte-identical output
