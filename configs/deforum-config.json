@@ -1,0 +1,73 @@
+{
+  "settings": {
+    "prompts": {
+      "0": "a fish on a bicycle, highly detailed"
+    },
+    "width": 1024,
+    "height": 576,
+    "seed": 4242,
+    "steps": 25,
+    "max_frames": 60,
+    "fps": 16,
+    "animation_mode": "3D",
+    "zoom": "0: (1.02)",
+    "strength_schedule": "0: (0.6)"
+  },
+  "variants": [
+    {
+      "name": "baseline",
+      "settings": {}
+    },
+    {
+      "name": "FILM x2",
+      "settings": {
+        "frame_interpolation_engine": "FILM",
+        "frame_interpolation_x_amount": 2
+      }
+    },
+    {
+      "name": "RIFE x2",
+      "settings": {
+        "frame_interpolation_engine": "RIFE v4.6",
+        "frame_interpolation_x_amount": 2
+      }
+    },
+    {
+      "name": "RIFE x4 slow-mo 2",
+      "settings": {
+        "frame_interpolation_engine": "RIFE v4.6",
+        "frame_interpolation_x_amount": 4,
+        "frame_interpolation_slow_mo_enabled": true,
+        "frame_interpolation_slow_mo_amount": 2
+      }
+    },
+    {
+      "name": "cadence 2",
+      "settings": {
+        "diffusion_cadence": 2
+      }
+    },
+    {
+      "name": "cadence 2 + RAFT",
+      "settings": {
+        "diffusion_cadence": 2,
+        "optical_flow_cadence": "RAFT",
+        "cadence_flow_factor_schedule": "0: (1)"
+      }
+    },
+    {
+      "name": "redo RAFT",
+      "settings": {
+        "optical_flow_redo_generation": "RAFT",
+        "redo_flow_factor_schedule": "0: (1)"
+      }
+    }
+  ],
+  "max_wait_seconds": 14400,
+  "ccbyLicense": true,
+  "playlist": {
+    "name": "Deforum interpolation and optical flow",
+    "description": "One dream per variant, same prompt and seed",
+    "nsfw": false
+  }
+}

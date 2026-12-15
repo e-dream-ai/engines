@@ -450,3 +450,59 @@ for each reference. Results are added to the output playlist and downloaded.
 
 Both Krea models support `size`: `1024*768`, `1024*1024`, `768*1024`, `1280*720`,
 or `720*1280`.
+
+### 12. Deforum Batch (`run_deforum_batch.py`)
+
+Renders the same Deforum dream several times, each with a few settings
+changed, into one playlist so the results can be compared side by side. Edit
+`configs/deforum-config.json`, then run:
+
+```bash
+python3 scripts/run_deforum_batch.py
+```
+
+`settings` holds the Deforum settings every dream shares and must include
+`prompts`. Each entry in `variants` has a `name`, which becomes the dream's
+name, and its own `settings`, which are laid over the shared ones. The changed
+settings are written to the dream's description. Keep `seed` fixed so the
+variants differ only in what you changed.
+
+```json
+{
+    "settings": {
+        "prompts": { "0": "a fish on a bicycle, highly detailed" },
+        "seed": 4242,
+        "max_frames": 60,
+        "fps": 16
+    },
+    "variants": [
+        { "name": "baseline", "settings": {} },
+        {
+            "name": "RIFE x2",
+            "settings": {
+                "frame_interpolation_engine": "RIFE v4.6",
+                "frame_interpolation_x_amount": 2
+            }
+        }
+    ],
+    "max_wait_seconds": 14400,
+    "playlist": { "name": "Deforum interpolation and optical flow", "nsfw": false }
+}
+```
+
+The sample config compares frame interpolation and optical flow:
+
+| Setting | Values | Effect |
+| ------- | ------ | ------ |
+| `frame_interpolation_engine` | `None`, `FILM`, `RIFE v4.6` | After the render, add in-between frames with this model |
+| `frame_interpolation_x_amount` | 2–10 | Multiplies the frame count and the fps: same length, smoother |
+| `frame_interpolation_slow_mo_enabled` | `true`, `false` | Divide the fps by the amount below: slower and longer |
+| `frame_interpolation_slow_mo_amount` | 2–10 | The slow-motion divisor |
+| `diffusion_cadence` | 1–50 | Diffuse only every Nth frame; the frames between are warped and blended |
+| `optical_flow_cadence` | `None`, `RAFT`, `DIS Medium`, `DIS Fine`, `Farneback` | With a cadence of 2 or more, warp the frames between along the measured motion |
+| `cadence_flow_factor_schedule` | schedule, default `0: (1)` | How strongly that motion is applied |
+| `optical_flow_redo_generation` | same methods | Generate each frame twice, the second time warped along the motion from the previous frame |
+| `redo_flow_factor_schedule` | schedule, default `0: (1)` | How strongly that motion is applied |
+
+The worker checks every setting: a value out of range fails the dream, and a
+setting it doesn't know is ignored.
