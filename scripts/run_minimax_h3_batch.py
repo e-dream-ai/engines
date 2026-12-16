@@ -15,7 +15,7 @@ from edream_batch import (
     submit_dream,
 )
 
-ALGORITHM = "minimax-h3"
+ALGORITHM = "minimax-h3-animatediff-lora"
 CONFIG_FILE = "minimax-h3-config.json"
 DEFAULT_PLAYLIST_NAME = "MiniMax H3 Output"
 DEFAULT_DREAM_NAME = "MiniMax H3 morph"
@@ -41,7 +41,7 @@ def resolve_keyframes(client: EdreamClient, config: dict[str, Any]) -> list[str]
 
 def parse_settings(value: object) -> Settings:
     if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
-        raise ValueError("'settings' must be an object of minimax-h3 settings")
+        raise ValueError("'settings' must be an object of minimax-h3-animatediff-lora settings")
     return dict(value)
 
 
