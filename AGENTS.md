@@ -25,6 +25,7 @@ scripts/
   run_krea_2_turbo_style_batch.py # Style-guided image generation (Krea 2 Turbo, fal)
   run_kling_i2v_batch.py       # Image-to-video (Kling 3.0 / 2.5 Turbo, fal)
   run_deforum_batch.py         # One Deforum dream per settings variant -> comparison playlist
+  run_minimax_h3_batch.py      # 2-8 keyframe images -> one looping morph video (MiniMax H3)
   run_style_preset_playlist.py # One dream per style from a styles file -> preset playlist
   split_playlist.py            # Cut a playlist's videos into short pieces joined by keyframes (needs ffmpeg)
   images/                      # Sample image assets
@@ -40,6 +41,7 @@ configs/
   kling-i2v-config.json        # Kling i2v config
   ltx-i2v-config.json          # LTX i2v config
   deforum-config.json          # Deforum shared settings and variants
+  minimax-h3-config.json       # MiniMax H3 keyframes and settings
 src/infinidream/               # pip's editable clone of python-api (gitignored)
 ```
 
@@ -56,6 +58,7 @@ python3 scripts/run_krea_2_turbo_batch.py     # Krea 2 Turbo text-to-image (fal)
 python3 scripts/run_krea_2_turbo_style_batch.py # Krea 2 Turbo style-guided images (fal)
 python3 scripts/run_kling_i2v_batch.py       # Kling image-to-video (fal)
 python3 scripts/run_deforum_batch.py         # Deforum settings variants into one playlist
+python3 scripts/run_minimax_h3_batch.py      # MiniMax H3 keyframe morph video
 python3 scripts/run_style_preset_playlist.py --env stage --dry-run  # Style preset playlist (see docstring)
 python3 scripts/split_playlist.py --env alpha --source UUID --dry-run  # Split into keyframe-linked pieces (see docstring)
 ```

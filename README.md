@@ -506,3 +506,54 @@ The sample config compares frame interpolation and optical flow:
 
 The worker checks every setting: a value out of range fails the dream, and a
 setting it doesn't know is ignored.
+
+### 13. MiniMax H3 Batch (`run_minimax_h3_batch.py`)
+
+Morphs 2 to 8 keyframe images into one video with audio, using MiniMax H3 and
+the AnimateDiff V2 LoRA. It submits one dream and waits for it. Edit
+`configs/minimax-h3-config.json`, then run:
+
+```bash
+python3 scripts/run_minimax_h3_batch.py
+```
+
+The keyframes come from one of two places:
+
+- `images`: a list of image dream UUIDs (or https URLs on a host the worker
+  allows), used in that order.
+- `image_playlist_uuid` with `keyframes`: the first `keyframes` images of that
+  playlist. Used when `images` is not set.
+
+```json
+{
+    "image_playlist_uuid": "${STILL_PLAYLIST_UUID}",
+    "keyframes": 3,
+    "name": "MiniMax H3 morph",
+    "settings": {
+        "prompt": "smooth organic morph, flowing liquid colors, dreamlike motion",
+        "audio_prompt": "ambient electronic music",
+        "width": 576,
+        "height": 768,
+        "length": 56,
+        "loop": true,
+        "seed": 42
+    },
+    "playlist": { "name": "MiniMax H3 Output", "nsfw": false }
+}
+```
+
+| Setting | Values | Effect |
+| ------- | ------ | ------ |
+| `prompt` | text | One motion prompt for every transition |
+| `prompts` | list of text | One prompt per transition, instead of `prompt`. A loop has as many transitions as images, otherwise one fewer |
+| `audio_prompt` | text | Describes the music or sound |
+| `width`, `height` | 256–1344 in steps of 32, at most 1344x768 pixels in total | Render size; every keyframe is cropped to it |
+| `length` | 56, 73, 90, 107, 124 | Frames per transition, at 24 fps |
+| `loop` | `true`, `false` | Add a transition from the last image back to the first |
+| `seed` | integer, `-1` for random | Keep it fixed to compare runs |
+| `turbo` | `true`, `false` | 8 steps with the turbo LoRA, or 20 without |
+| `realism` | `true`, `false` | Apply the realism refiner LoRA |
+| `motion_strength` | 0–2, default 0.78 | Strength of the AnimateDiff V2 LoRA |
+
+The worker checks every setting: a value out of range fails the dream.
+

@@ -1,0 +1,19 @@
+{
+  "image_playlist_uuid": "${STILL_PLAYLIST_UUID}",
+  "keyframes": 3,
+  "name": "MiniMax H3 morph",
+  "settings": {
+    "prompt": "smooth organic morph, flowing liquid colors, dreamlike motion",
+    "audio_prompt": "ambient electronic music",
+    "width": 576,
+    "height": 768,
+    "length": 56,
+    "loop": true,
+    "seed": 42
+  },
+  "ccbyLicense": true,
+  "playlist": {
+    "name": "MiniMax H3 Output",
+    "nsfw": false
+  }
+}
